@@ -1,14 +1,14 @@
 {
   "name": "itsjwags",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "A personal card for Jonathan Wagoner (@itsjwags)",
   "bin": {
-    "itsjwags": "./bin/card.js"
+    "itsjwags": "bin/card.js"
   },
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ITSjwags/npx-card.git"
+    "url": "git+https://github.com/ITSjwags/npx-card.git"
   },
   "scripts": {
     "prepack": "node build.js",
