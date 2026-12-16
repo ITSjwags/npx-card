@@ -1,62 +1,43 @@
-'use strict'
-
-// Pull in our modules
-import chalk from 'chalk'
+import { Chalk } from 'chalk'
 import boxen from 'boxen'
-import fs from 'fs'
-import path from 'path'
-import { fileURLToPath } from 'url'
+import { writeFileSync } from 'node:fs'
+import { stripVTControlCharacters as strip } from 'node:util'
 
-// Define options for Boxen
-const options = {
+// Pin basic 16-color output so the card doesn't depend on the terminal it was built in
+const chalk = new Chalk({ level: 1 })
+const muted = chalk.dim.white
+const link = (base, path) => muted(base) + chalk.blue(path)
+
+// Groups of [label, value] rows, separated by a blank line
+const groups = [
+  [
+    ['Work', chalk.cyan('Staff Software Engineer at ZenBusiness')],
+    ['LinkedIn', link('https://linkedin.com/in/', 'jonathanwagoner')],
+    ['Web', link('https://', 'itsjwags.com')],
+    ['GitHub', link('https://github.com/', 'itsjwags')],
+    ['X', link('https://x.com/', 'itsjwags')]
+  ],
+  [
+    ['Card', chalk.magenta('npx itsjwags')]
+  ]
+]
+
+// Right-align labels to the longest one
+const labelWidth = Math.max(...groups.flat().map(([label]) => label.length)) + 1
+const body = groups
+  .map((rows) => rows.map(([label, value]) => `${muted(`${label}:`.padStart(labelWidth))}  ${value}`).join('\n'))
+  .join('\n\n')
+
+// Center the heading over the body
+const heading = `${chalk.white('Jonathan Wagoner')} ~ ${chalk.white('itsjwags')}`
+const bodyWidth = Math.max(...strip(body).split('\n').map((line) => line.length))
+const indent = ' '.repeat(Math.floor((bodyWidth - strip(heading).length) / 2))
+
+// Color the border with our pinned chalk (boxen's borderColor would use its own, unpinned instance)
+const card = chalk.cyan(boxen(`${indent}${heading}\n\n${body}`, {
   padding: 1,
   margin: 1,
   borderStyle: 'double'
-}
+}))
 
-// Text + chalk definitions
-const data = {
-  name: chalk.white('            Jonathan Wagoner'),
-  handle: chalk.white('itsjwags'),
-  work: chalk.cyan('Senior Frontend Engineer at Sure'),
-  twitter: chalk.dim.white('https://twitter.com/') + chalk.blue('itsjwags'),
-  npm: chalk.dim.white('https://npmjs.com/') + chalk.blue('~itsjwags'),
-  github: chalk.dim.white('https://github.com/') + chalk.blue('itsjwags'),
-  linkedin: chalk.dim.white('https://linkedin.com/in/') + chalk.blue('jonathanwagoner'),
-  web: chalk.dim.white('https://') + chalk.blue('itsjwags.com'),
-  npx: chalk.magenta('npx') + ' ' + chalk.magenta('itsjwags'),
-  labelWork: chalk.dim.white('     Work:'),
-  labelTwitter: chalk.dim.white('  Twitter:'),
-  labelnpm: chalk.dim.white('      npm:'),
-  labelGitHub: chalk.dim.white('   GitHub:'),
-  labelLinkedIn: chalk.dim.white(' LinkedIn:'),
-  labelWeb: chalk.dim.white('      Web:'),
-  labelCard: chalk.dim.white('     Card:')
-}
-
-// Actual strings we're going to output
-const newline = '\n'
-const heading = `${data.name} ~ ${data.handle}`
-const working = `${data.labelWork}  ${data.work}`
-const twittering = `${data.labelTwitter}  ${data.twitter}`
-const npming = `${data.labelnpm}  ${data.npm}`
-const githubing = `${data.labelGitHub}  ${data.github}`
-const linkedining = `${data.labelLinkedIn}  ${data.linkedin}`
-const webing = `${data.labelWeb}  ${data.web}`
-const carding = `${data.labelCard}  ${data.npx}`
-
-// Put all our output together into a single variable so we can use boxen effectively
-const output = heading + // data.name + data.handle
-               newline + newline + // Add one whole blank line
-               working + newline + // data.labelWork + data.work
-               twittering + newline + // data.labelTwitter + data.twitter
-               npming + newline + // data.labelnpm + data.npm
-               githubing + newline + // data.labelGitHub + data.github
-               linkedining + newline + // data.labelLinkedIn + data.linkedin
-               webing + newline + newline + // data.labelWeb + data.web
-               carding // data.labelCard + data.npx
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-
-fs.writeFileSync(path.join(__dirname, 'bin/output'), chalk.cyan(boxen(output, options)))
+writeFileSync(new URL('./bin/output', import.meta.url), card)

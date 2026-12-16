@@ -2,9 +2,8 @@
   "name": "itsjwags",
   "version": "1.8.0",
   "description": "A personal card for Jonathan Wagoner (@itsjwags)",
-  "main": "/bin/card.js",
   "bin": {
-    "bitandbang": "./bin/card.js"
+    "itsjwags": "./bin/card.js"
   },
   "type": "module",
   "repository": {
@@ -12,11 +11,10 @@
     "url": "https://github.com/ITSjwags/npx-card.git"
   },
   "scripts": {
-    "prepare": "yarn build",
+    "prepack": "node build.js",
     "build": "node build.js",
-    "dev": "yarn build && node ./bin/card.js",
-    "lint": "standard",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node build.js && node bin/card.js",
+    "lint": "standard"
   },
   "keywords": [
     "card",
@@ -26,15 +24,16 @@
     "npx card",
     "business card"
   ],
-  "author": "Jonathan Wagoner <jvwagoner@gmail.com> (http://itsjwags.com)",
+  "author": "Jonathan Wagoner (https://itsjwags.com)",
   "license": "MIT",
   "files": [
     "bin/card.js",
     "bin/output"
   ],
   "devDependencies": {
-    "boxen": "^6.2.1",
-    "chalk": "^5.0.0",
-    "standard": "^16.0.4"
-  }
+    "boxen": "^8",
+    "chalk": "^5",
+    "standard": "^17"
+  },
+  "packageManager": "yarn@1.22.22"
 }

@@ -1,9 +1,19 @@
-NPX card for me, ITSjwags!
+# npx itsjwags
 
-# Usage
-Via npx:
-```
+My business card, in your terminal.
+
+```sh
 npx itsjwags
 ```
 
-Not including how to use it globally because I'm not sure why you'd want this as a global command. That'd be creepy.
+## Development
+
+Building requires Node 18+. The published card runs on any modern Node.
+
+```sh
+yarn install
+yarn dev    # build the card and print it
+yarn lint
+```
+
+Edit the card's contents in `build.js`. `yarn build` regenerates `bin/output` (gitignored), and it also runs automatically before publishing.
